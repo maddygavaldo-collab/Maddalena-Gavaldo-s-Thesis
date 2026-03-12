@@ -1,0 +1,15 @@
+{
+  "furnace": {
+    "max_capacity": 40,
+    "min_dwell_time": 80.0,
+    "max_dwell_time": 210.0,
+    "entry_interval": 5.0
+  },
+  "hsm": {
+    "base_rolling_time": 4.0,
+    "time_coeff_length": 0.0,
+    "time_coeff_thickness": 0.0,
+    "length_unit": "m",
+    "thickness_unit": "cm"
+  }
+}

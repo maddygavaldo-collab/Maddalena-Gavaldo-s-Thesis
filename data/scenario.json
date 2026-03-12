@@ -1,0 +1,64 @@
+{
+  "name": "s4",
+  "seed": 0,
+  "description": "Full LLM assistance (init + repair + diversification), repair budget 200, max 2 repairs per generation.",
+  "weights": {
+    "energy": 1.0,
+    "transition_penalties": 1.0,
+    "dwell_time_penalties": 2.0,
+    "deadline_penalties": 3.0
+  },
+  "goals": [
+    "Respect mandatory warm-up grade block in the first positions",
+    "Reduce width monotonicity violations (warm-up non-decreasing, after warm-up non-increasing)",
+    "Keep transitions smooth (width/thickness/grade) while still prioritising due dates when weighted"
+  ],
+  "llm": {
+  "use_llm_init": false,
+  "use_llm_repair": false,
+  "use_llm_diversification": false,
+
+  "init_n": 10,
+  "repair_every": 10,
+  "max_repairs_per_gen": 2,
+  "max_repairs_total": 200,
+  "repair_random_frac": 0.2,
+  "repair_only_if_infeasible": false,
+  "repair_trigger_weighted_tardiness": 25000.0,
+  "repair_trigger_deadline_violations": 25.0,
+  "repair_trigger_width_mono_violations": 1.0,
+  "repair_trigger_post_width_mono_violations": 4.0,
+
+  "repair_max_moves_per_call": 2,
+  "repair_candidate_moves_cap": 20,
+  "repair_fallback_greedy": true,
+
+  "accept_cost_tol_abs": 100.0,
+  "accept_cost_tol_rel": 0.0005,
+  "accept_metric_tol_abs": 1.0,
+
+  "diversify_guided": true,
+  "diversify_candidate_moves_cap": 60,
+  "diversify_max_moves_per_plan": 6,
+  "diversify_protect_gens": 3,
+  "diversify_protect_max": 6,
+  "diversify_similarity_max": 0.985,
+  "diversify_protect_pool_cap": 200
+},
+  "ga": {
+    "pop_size": 50,
+    "max_generations": 2000,
+    "p_crossover": 0.95,
+    "p_mutation": 0.35,
+    "tournament_k": 3,
+    "patience": 200,
+    "min_delta": 5.0,
+    "time_budget_seconds": 1500,
+    "rel_patience": 200,
+    "min_rel_improvement": 0.0005,
+    "diversify_every": 50,
+    "n_diversity": 2,
+    "elite_k": 2
+  }
+}
+
